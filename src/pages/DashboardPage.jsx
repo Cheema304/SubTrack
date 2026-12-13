@@ -1,7 +1,7 @@
 /**
  * DashboardPage — Route: /
- * Provides an immediate overview of subscription expenditure and upcoming renewals.
- * All values are derived from shared subscription state — nothing is hard-coded.
+ * Overview of subscription expenditure and upcoming renewals.
+ * All values derived from shared subscription state — nothing hard-coded.
  */
 
 import { Link } from 'react-router-dom'
@@ -11,7 +11,6 @@ import { usePreferences } from '../context/PreferencesContext'
 import { PageHeader } from '../components/ui/PageHeader'
 import { SummaryCard } from '../components/ui/SummaryCard'
 import { SectionHeader } from '../components/ui/SectionHeader'
-import { Button } from '../components/ui/Button'
 import { LoadingState } from '../components/feedback/LoadingState'
 import { ErrorState } from '../components/feedback/ErrorState'
 import { EmptyState } from '../components/feedback/EmptyState'
@@ -33,9 +32,7 @@ export default function DashboardPage() {
   const { preferences } = usePreferences()
   const { reminderWindowDays } = preferences
 
-  if (loading) {
-    return <LoadingState message="Loading your subscriptions…" />
-  }
+  if (loading) return <LoadingState message="Loading your subscriptions…" />
 
   if (error) {
     return (
@@ -47,28 +44,13 @@ export default function DashboardPage() {
     )
   }
 
-  // Derived metrics — calculated fresh from state on every render
   const monthly = totalMonthlySpend(subscriptions)
   const annual = totalAnnualSpend(subscriptions)
   const numActive = activeCount(subscriptions)
   const upcomingCount = upcomingRenewalCount(subscriptions, reminderWindowDays)
   const categoryData = spendByCategoryWithPercentages(subscriptions)
-
   const hasSubscriptions = subscriptions.length > 0
   const hasActive = numActive > 0
-
-  const addButton = (
-    <Button
-      as={Link}
-      variant="primary"
-      size="sm"
-      onClick={() => {}}
-      aria-label="Add a new subscription"
-    >
-      <Plus size={15} strokeWidth={2} aria-hidden="true" />
-      Add subscription
-    </Button>
-  )
 
   return (
     <div className="dashboard">
@@ -76,14 +58,13 @@ export default function DashboardPage() {
         title="Overview"
         description="Keep track of your subscriptions and recurring expenses."
         actions={
-          <Link to="/subscriptions/new" className="dashboard__add-btn btn btn--primary btn--sm">
+          <Link to="/subscriptions/new" className="dashboard__add-btn">
             <Plus size={15} strokeWidth={2} aria-hidden="true" />
             Add subscription
           </Link>
         }
       />
 
-      {/* Summary metrics */}
       <section className="dashboard__metrics" aria-label="Spending summary">
         <SummaryCard
           label="Est. monthly spend"
@@ -95,10 +76,7 @@ export default function DashboardPage() {
           value={formatCurrency(annual)}
           subLabel="Active subscriptions only"
         />
-        <SummaryCard
-          label="Active subscriptions"
-          value={numActive}
-        />
+        <SummaryCard label="Active subscriptions" value={numActive} />
         <SummaryCard
           label={`Renewals in ${reminderWindowDays} days`}
           value={upcomingCount}
@@ -121,9 +99,8 @@ export default function DashboardPage() {
         </div>
       ) : (
         <div className="dashboard__content">
-          {/* Two-column section: category chart + upcoming renewals */}
           <div className="dashboard__two-col">
-            <section className="dashboard__panel" aria-labelledby="category-heading">
+            <section className="dashboard__panel">
               <SectionHeader
                 title="Spending by category"
                 as="h2"
@@ -139,13 +116,13 @@ export default function DashboardPage() {
                 <SpendingByCategoryChart data={categoryData} />
               ) : (
                 <p className="dashboard__muted">
-                  No active subscriptions to display. Paused and cancelled records are excluded
-                  from spending charts.
+                  No active subscriptions. Paused and cancelled records are excluded from
+                  spending charts.
                 </p>
               )}
             </section>
 
-            <section className="dashboard__panel" aria-labelledby="renewals-heading">
+            <section className="dashboard__panel">
               <SectionHeader
                 title="Upcoming renewals"
                 as="h2"
@@ -162,8 +139,7 @@ export default function DashboardPage() {
             </section>
           </div>
 
-          {/* Recent subscriptions full-width section */}
-          <section className="dashboard__panel" aria-labelledby="recent-heading">
+          <section className="dashboard__panel">
             <SectionHeader
               title="Recently added"
               as="h2"
@@ -177,9 +153,6 @@ export default function DashboardPage() {
           </section>
         </div>
       )}
-
-      {/* Hidden from visual display — used by button above */}
-      <span style={{ display: 'none' }}>{addButton}</span>
     </div>
   )
 }
