@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Test coverage
+coverage/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE and editor files
+.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vitest cache
+.vitest/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Generated archives
+*.zip
+*.tar.gz
+
+# Local debug files
+*.local.js
+
+# Keep package-lock.json tracked
+!package-lock.json
