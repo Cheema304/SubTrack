@@ -1,0 +1,21 @@
+/* SelectField — custom chevron wrapper */
+
+.select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.select-wrapper .field__select {
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.select-wrapper__chevron {
+  position: absolute;
+  right: 10px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}

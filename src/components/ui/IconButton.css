@@ -1,0 +1,74 @@
+/* IconButton component styles */
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+  line-height: 1;
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+}
+
+.icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Sizes */
+.icon-btn--sm {
+  width: 28px;
+  height: 28px;
+}
+
+.icon-btn--md {
+  width: 34px;
+  height: 34px;
+}
+
+.icon-btn--lg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Variants */
+.icon-btn--default {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.icon-btn--default:hover:not(:disabled) {
+  background-color: var(--color-hover);
+  color: var(--color-text);
+}
+
+.icon-btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.icon-btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-hover);
+  color: var(--color-text);
+}
+
+.icon-btn--destructive {
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+.icon-btn--destructive:hover:not(:disabled) {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}

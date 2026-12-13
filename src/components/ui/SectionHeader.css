@@ -1,0 +1,21 @@
+/* SectionHeader component styles */
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.section-header__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  line-height: var(--line-height-tight);
+}
+
+.section-header__action {
+  flex-shrink: 0;
+  font-size: var(--font-size-sm);
+}

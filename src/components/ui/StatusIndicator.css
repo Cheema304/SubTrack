@@ -1,0 +1,49 @@
+/* StatusIndicator component styles */
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  line-height: 1.5;
+}
+
+.status-indicator__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Active */
+.status-indicator--active {
+  color: var(--color-status-active);
+  background-color: var(--color-status-active-bg);
+}
+
+.status-indicator--active .status-indicator__dot {
+  background-color: var(--color-status-active);
+}
+
+/* Paused */
+.status-indicator--paused {
+  color: var(--color-status-paused);
+  background-color: var(--color-status-paused-bg);
+}
+
+.status-indicator--paused .status-indicator__dot {
+  background-color: var(--color-status-paused);
+}
+
+/* Cancelled */
+.status-indicator--cancelled {
+  color: var(--color-status-cancelled);
+  background-color: var(--color-status-cancelled-bg);
+}
+
+.status-indicator--cancelled .status-indicator__dot {
+  background-color: var(--color-status-cancelled);
+}
