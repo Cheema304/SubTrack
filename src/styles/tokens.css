@@ -1,0 +1,147 @@
+/*
+ * SubTrack Design Tokens
+ * Central source of truth for all visual design variables.
+ * All components and pages must use these tokens rather than hard-coded values.
+ */
+
+:root {
+  /* ── Colour: Backgrounds ─────────────────────────────────────── */
+  --color-background: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #eeeeee;
+  --color-hover: #e8e8e8;
+
+  /* ── Colour: Text ────────────────────────────────────────────── */
+  --color-text: #242424;
+  --color-text-secondary: #626262;
+  --color-text-muted: #757575;
+  --color-text-on-primary: #ffffff;
+
+  /* ── Colour: Borders ─────────────────────────────────────────── */
+  --color-border: #dedede;
+  --color-border-strong: #c8c8c8;
+
+  /* ── Colour: Primary action ──────────────────────────────────── */
+  --color-primary: #262626;
+  --color-primary-hover: #3a3a3a;
+  --color-primary-text: #ffffff;
+
+  /* ── Colour: Accent (use sparingly) ──────────────────────────── */
+  --color-accent: #946a24;
+  --color-accent-light: #f5e9d6;
+  --color-accent-hover: #7a5520;
+
+  /* ── Colour: Semantic feedback ───────────────────────────────── */
+  --color-success: #2d7d46;
+  --color-success-bg: #eaf4ee;
+  --color-warning: #b45309;
+  --color-warning-bg: #fef3e2;
+  --color-error: #b91c1c;
+  --color-error-bg: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+
+  /* ── Colour: Status indicators ───────────────────────────────── */
+  --color-status-active: #2d7d46;
+  --color-status-active-bg: #eaf4ee;
+  --color-status-paused: #b45309;
+  --color-status-paused-bg: #fef3e2;
+  --color-status-cancelled: #757575;
+  --color-status-cancelled-bg: #f0f0f0;
+
+  /* ── Chart colours (restrained, accessible) ──────────────────── */
+  --color-chart-1: #262626;
+  --color-chart-2: #5a5a5a;
+  --color-chart-3: #8a8a8a;
+  --color-chart-4: #946a24;
+  --color-chart-5: #b8b8b8;
+  --color-chart-6: #c89040;
+  --color-chart-7: #3a3a3a;
+  --color-chart-8: #707070;
+
+  /* ── Typography ──────────────────────────────────────────────── */
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, Helvetica, sans-serif;
+  --font-family-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-md: 15px;
+  --font-size-body: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  /* ── Spacing scale ───────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── Border radii ────────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-full: 9999px;
+
+  /* ── Shadows (restrained) ────────────────────────────────────── */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-dialog: 0 10px 25px rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.06);
+
+  /* ── Layout dimensions ───────────────────────────────────────── */
+  --sidebar-width: 232px;
+  --content-max-width: 1200px;
+  --header-height: 56px;
+  --page-padding-x: 32px;
+  --page-padding-y: 32px;
+  --page-padding-x-mobile: 16px;
+  --page-padding-y-mobile: 20px;
+
+  /* ── Focus indicators ────────────────────────────────────────── */
+  --focus-ring: 0 0 0 3px rgba(148, 106, 36, 0.35);
+  --focus-ring-offset: 2px;
+  --focus-color: #946a24;
+
+  /* ── Transitions ─────────────────────────────────────────────── */
+  --transition-fast: 120ms ease;
+  --transition-base: 180ms ease;
+  --transition-slow: 280ms ease;
+
+  /* ── Z-index scale ───────────────────────────────────────────── */
+  --z-below: -1;
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}
+
+/* Reduced-motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+  }
+}
