@@ -1,0 +1,7 @@
+/* CategoryBarChart styles */
+
+.category-bar__empty {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  padding: var(--space-6) 0;
+}
