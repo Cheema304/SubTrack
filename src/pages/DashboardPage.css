@@ -1,0 +1,129 @@
+/* DashboardPage styles */
+
+.dashboard {
+  max-width: var(--content-max-width);
+}
+
+/* Summary metrics grid */
+.dashboard__metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+/* Add button in header */
+.dashboard__add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+  line-height: 1;
+  height: 36px;
+}
+
+.dashboard__add-btn:hover {
+  background-color: var(--color-primary-hover);
+  text-decoration: none;
+}
+
+.dashboard__add-btn:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+/* Content layout */
+.dashboard__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Two-column row */
+.dashboard__two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* Panel (surface card for a section) */
+.dashboard__panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+}
+
+/* Section action link */
+.dashboard__section-link {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.dashboard__section-link:hover {
+  text-decoration: underline;
+}
+
+.dashboard__section-link:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.dashboard__muted {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+  padding: var(--space-4) 0;
+}
+
+/* Empty dashboard */
+.dashboard__empty {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+}
+
+/* Responsive: 2-col metrics → 2×2 on tablet */
+@media (max-width: 1024px) {
+  .dashboard__metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: two-col panels → stacked on tablet */
+@media (max-width: 900px) {
+  .dashboard__two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive: mobile */
+@media (max-width: 600px) {
+  .dashboard__metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .dashboard__panel {
+    padding: var(--space-4) var(--space-4);
+  }
+}
+
+@media (max-width: 400px) {
+  .dashboard__metrics {
+    grid-template-columns: 1fr;
+  }
+}
