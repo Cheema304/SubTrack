@@ -3,7 +3,7 @@
  * Provides accessible textual alternative. Does not rely on colour alone.
  */
 
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts'
+import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from 'recharts'
 import { formatCurrency } from '../../utils/currency'
 import './CategoryDonutChart.css'
 

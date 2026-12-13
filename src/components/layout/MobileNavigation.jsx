@@ -39,14 +39,11 @@ export function MobileNavigation() {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [isOpen])
 
-  // Trap focus within the open menu
+  // Focus first link and prevent body scroll when open
   useEffect(() => {
     if (!isOpen || !menuRef.current) return
-    // Focus first nav link
     const firstLink = menuRef.current.querySelector('a')
     firstLink?.focus()
-
-    // Prevent body scroll
     document.body.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = ''
@@ -57,12 +54,6 @@ export function MobileNavigation() {
     setIsOpen(false)
     toggleRef.current?.focus()
   }
-
-  // Current page label for the header
-  const currentPage = NAV_ITEMS.find((item) => {
-    if (item.end) return location.pathname === item.to
-    return location.pathname.startsWith(item.to)
-  })
 
   return (
     <>

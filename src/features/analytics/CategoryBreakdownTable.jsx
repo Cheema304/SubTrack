@@ -6,7 +6,7 @@
 import { formatCurrency } from '../../utils/currency'
 import './CategoryBreakdownTable.css'
 
-export function CategoryBreakdownTable({ data, viewMode = 'monthly', onCategorySelect, selectedCategory }) {
+export function CategoryBreakdownTable({ data, onCategorySelect, selectedCategory }) {
   if (!data || data.length === 0) {
     return (
       <p className="breakdown-table__empty">No category data to display.</p>

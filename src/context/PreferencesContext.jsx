@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 /**
  * PreferencesContext — lightweight shared user preferences.
  *

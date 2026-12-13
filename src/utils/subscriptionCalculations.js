@@ -20,7 +20,7 @@
  */
 
 import { roundMoney } from './currency'
-import { daysUntilRenewal, parseLocalDate, localToday, calendarDaysDiff } from './dates'
+import { daysUntilRenewal } from './dates'
 import { DEFAULT_REMINDER_WINDOW_DAYS } from '../constants/subscription'
 
 // ── Annual amount calculation ─────────────────────────────────────
