@@ -1,0 +1,39 @@
+/* EmptyState component styles */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-12);
+  text-align: center;
+}
+
+.empty-state--inline {
+  padding: var(--space-8);
+}
+
+.empty-state__icon {
+  display: flex;
+  align-items: center;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.empty-state__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.empty-state__message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  max-width: 380px;
+  line-height: var(--line-height-normal);
+}
+
+.empty-state__action {
+  margin-top: var(--space-2);
+}
