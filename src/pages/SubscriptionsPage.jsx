@@ -142,7 +142,8 @@ export default function SubscriptionsPage() {
         deleteSubscription(sub.id)
         setToast({ message: `${sub.name} deleted.`, type: 'success' })
       } else {
-        const newStatus = type === 'reactivate' ? 'active' : type
+        const statusMap = { reactivate: 'active', pause: 'paused', cancel: 'cancelled' }
+        const newStatus = statusMap[type]
         setSubscriptionStatus(sub.id, newStatus)
         const verbs = { active: 'reactivated', paused: 'paused', cancelled: 'cancelled' }
         setToast({ message: `${sub.name} ${verbs[newStatus]}.`, type: 'success' })
