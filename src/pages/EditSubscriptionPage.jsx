@@ -1,42 +1,82 @@
 /**
- * EditSubscriptionPage — PLACEHOLDER
- *
- * Assigned to Manu (CIHE250963) — Subscription Management Developer.
- * Route: /subscriptions/:id/edit
+ * EditSubscriptionPage — Route: /subscriptions/:id/edit
+ * Manu (CIHE250963)
  */
 
-import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { useNavigate, useParams, Link } from 'react-router-dom'
+import { ChevronLeft } from 'lucide-react'
+import { useSubscriptions } from '../context/SubscriptionContext'
+import { PageHeader } from '../components/ui/PageHeader'
+import { LoadingState } from '../components/feedback/LoadingState'
+import { ErrorState } from '../components/feedback/ErrorState'
+import { SubscriptionForm } from '../features/subscriptions/SubscriptionForm'
 
 export default function EditSubscriptionPage() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const { subscriptions, loading, error, retryLoad, updateSubscription } = useSubscriptions()
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
+
+  if (loading) return <LoadingState message="Loading subscription…" />
+  if (error) return <ErrorState title="Could not load data" message={error} onRetry={retryLoad} />
+
+  const subscription = subscriptions.find((s) => s.id === id)
+  if (!subscription) {
+    return (
+      <div>
+        <Link to="/subscriptions" className="sub-details__back">
+          <ChevronLeft size={15} strokeWidth={2} aria-hidden="true" /> My subscriptions
+        </Link>
+        <ErrorState
+          title="Subscription not found"
+          message="This subscription may have been deleted or the link is incorrect."
+        />
+      </div>
+    )
+  }
+
+  const initialValues = {
+    name: subscription.name,
+    category: subscription.category,
+    price: String(subscription.price),
+    billingFrequency: subscription.billingFrequency,
+    nextRenewalDate: subscription.nextRenewalDate,
+    status: subscription.status,
+    website: subscription.website || '',
+    notes: subscription.notes || '',
+  }
+
+  async function handleSubmit(values) {
+    setIsSubmitting(true)
+    setSubmitError(null)
+    try {
+      updateSubscription(id, values)
+      navigate(`/subscriptions/${id}`, { state: { toast: `${values.name} updated successfully.` } })
+    } catch (err) {
+      setSubmitError(err.message || 'Could not save changes. Please try again.')
+      setIsSubmitting(false)
+    }
+  }
+
   return (
-    <div style={{ padding: '32px 0' }}>
-      <h1 style={{ fontSize: '26px', fontWeight: 600, color: '#242424', marginBottom: '8px' }}>
-        Edit Subscription
-      </h1>
-      <p style={{ color: '#626262', fontSize: '15px', marginBottom: '24px' }}>
-        Subscription edit form.
-      </p>
-      <p
-        style={{
-          color: '#757575',
-          fontSize: '14px',
-          padding: '20px',
-          background: '#f5f5f5',
-          borderRadius: '8px',
-          border: '1px solid #dedede',
-          marginBottom: '16px',
-        }}
-      >
-        This page is scheduled for implementation by the subscription management developer (Manu,
-        CIHE250963). Use <code>updateSubscription(id, changes)</code> from{' '}
-        <code>useSubscriptions()</code> to save changes. See <code>docs/Integration_Guide.md</code>.
-      </p>
-      <Link
-        to="/subscriptions"
-        style={{ color: '#946a24', fontSize: '14px', textDecoration: 'underline' }}
-      >
-        ← Back to subscriptions
+    <div>
+      <Link to={`/subscriptions/${id}`} className="sub-details__back">
+        <ChevronLeft size={15} strokeWidth={2} aria-hidden="true" /> Back to details
       </Link>
+      <PageHeader
+        title={`Edit ${subscription.name}`}
+        description="Update the subscription details below."
+      />
+      <SubscriptionForm
+        initialValues={initialValues}
+        isEditing={true}
+        onSubmit={handleSubmit}
+        onCancel={() => navigate(`/subscriptions/${id}`)}
+        isSubmitting={isSubmitting}
+        submitError={submitError}
+      />
     </div>
   )
 }
