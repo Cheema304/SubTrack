@@ -34,7 +34,7 @@ A frontend web application that helps individuals organise recurring subscriptio
 - **React Router 6** — client-side routing
 - **React Context API + useReducer** — shared state management
 - **Recharts** — dashboard and analytics visualisations
-- **Lucide React** — consistent icon set
+- **Lucide React** — icon set
 - **CSS custom properties** — design token system
 - **LocalStorage** — client-side persistence
 - **Vitest + React Testing Library** — automated tests
@@ -44,10 +44,8 @@ A frontend web application that helps individuals organise recurring subscriptio
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 18+
 - npm 9+
-
----
 
 ## Installation
 
@@ -55,96 +53,75 @@ A frontend web application that helps individuals organise recurring subscriptio
 npm install
 ```
 
----
-
-## Development commands
+## Commands
 
 ```bash
-# Start development server
-npm run dev
-
-# Run production build
-npm run build
-
-# Preview production build
-npm run preview
-
-# Run all tests
-npm run test
-
-# Run tests in watch mode
-npm run test:watch
-
-# Run linter
-npm run lint
-
-# Auto-fix lint issues
-npm run lint:fix
-
-# Check formatting
-npm run format:check
-
-# Apply formatting
-npm run format
+npm run dev          # start development server
+npm run build        # production build
+npm run preview      # preview production build
+npm run test         # run all tests (single pass)
+npm run test:watch   # tests in watch mode
+npm run lint         # run ESLint
+npm run lint:fix     # auto-fix lint issues
+npm run format       # apply Prettier formatting
+npm run format:check # check formatting only
 ```
 
 ---
 
-## Current application features (Muhammad Abdullah — implemented)
+## Application features
 
-- React + Vite project with ESLint and Prettier configured
-- Design token system (`src/styles/tokens.css`) — colours, typography, spacing, radii
-- CSS reset and global styles
-- Reusable UI component library: Button, IconButton, InputField, SelectField, TextareaField, SearchInput, StatusIndicator, SummaryCard, PageHeader, SectionHeader, ConfirmationDialog
-- Feedback components: LoadingState, ErrorState, EmptyState, ToastNotification
-- Application shell with sticky desktop sidebar (232px) and responsive mobile navigation
-- Full client-side routing — all routes registered
-- **Dashboard page** (`/`) — spending metrics, category bar chart, upcoming renewals preview, recently added table
-- **Spending Analytics page** (`/analytics`) — monthly/annual toggle, category bar chart, donut distribution chart, ranked subscription table, category breakdown table with clickable filter
-- **Not Found page** (`*`)
-- 15-record illustrative subscription seed dataset loaded asynchronously via Fetch API
-- Subscription Context with `useSubscriptions()` hook exposing all CRUD operations
-- Preferences Context with `usePreferences()` hook
-- LocalStorage persistence with namespaced keys and corruption handling
-- Shared calculation utilities: annual/monthly costs, category aggregation, upcoming renewals, ranking
-- Date utilities: local-time parsing (timezone-safe), relative renewal labels, urgency classification
-- Currency formatting utilities (AUD)
-- 161 automated tests across 7 test files — all passing
-- Responsive layouts tested at 320px, 375px, 390px, 768px, 1024px and 1440px
-- Accessibility: semantic HTML, skip link, ARIA landmarks, keyboard navigation, focus indicators, screen reader alternatives for charts
+### Shared foundation (Muhammad Abdullah)
+- Design token system, global styles and reusable UI component library (Button, form fields, SummaryCard, PageHeader, ConfirmationDialog, feedback states)
+- Application shell with desktop sidebar and responsive mobile navigation
+- Client-side routing for all pages, including a Not Found page
+- Subscription seed data (15 illustrative records) loaded asynchronously via the Fetch API
+- Shared subscription state (`useSubscriptions()`) and preferences state (`usePreferences()`) with LocalStorage persistence
+- Calculation, date and currency utilities for recurring expenditure
 
----
+### Dashboard (Muhammad Abdullah) — `/`
+- Monthly/annual spend estimates, active subscription count and upcoming renewal count
+- Spending-by-category bar chart with textual alternative
+- Upcoming renewals preview and recently added subscriptions table
 
-## Planned features (pending team implementation)
+### Spending Analytics (Muhammad Abdullah) — `/analytics`
+- Monthly/annual view toggle, category bar chart, expenditure distribution donut chart
+- Subscriptions ranked by monthly equivalent cost
+- Category breakdown table with clickable filtering
 
-| Feature | Assigned to |
-|---|---|
-| My Subscriptions page | Manu (CIHE250963) |
-| Add / Edit subscription forms | Manu (CIHE250963) |
-| Subscription details page | Manu (CIHE250963) |
-| Search, filter, sort controls | Manu (CIHE250963) |
-| Delete and status-change controls | Manu (CIHE250963) |
-| Upcoming Renewals page | Sonam Tobgay (CIHE251096) |
-| Mark-as-renewed functionality | Sonam Tobgay (CIHE251096) |
-| Settings page and preferences UI | Sonam Tobgay (CIHE251096) |
-| JSON export | Sonam Tobgay (CIHE251096) |
-| Public deployment | Sonam Tobgay (CIHE251096) |
+### Subscription management (Manu) — `/subscriptions`
+- Subscription list with summary counts (total, active, paused, cancelled)
+- Instant search plus category, status and billing-frequency filters, seven sort modes, and a clear-filters action
+- Add (`/subscriptions/new`), edit (`/subscriptions/:id/edit`) and details (`/subscriptions/:id`) pages sharing one reusable form component with inline validation and a live cost preview
+- Pause, reactivate and cancel actions, and deletion with confirmation — all persisted through shared state
+
+### Renewals (Sonam Tobgay) — `/renewals`
+- Renewal summaries: overdue, due today, next 7 days and next 30 days
+- Search, timeframe and category filters with sorting and grouped display by urgency
+- Mark-as-renewed action that advances the renewal date by one billing cycle, with confirmation and feedback
+
+### Settings (Sonam Tobgay) — `/settings`
+- Default sorting and renewal reminder window preferences, saved through shared preferences state
+- JSON export of current subscriptions and preferences
+- Restore demo data and restore default preferences, each behind confirmation
 
 ---
 
 ## Route ownership
 
-| Route | Page | Owner | Status |
-|---|---|---|---|
-| `/` | Dashboard | Muhammad Abdullah | Implemented |
-| `/analytics` | Spending Analytics | Muhammad Abdullah | Implemented |
-| `*` | Not Found | Muhammad Abdullah | Implemented |
-| `/subscriptions` | My Subscriptions | Manu | Placeholder |
-| `/subscriptions/new` | Add Subscription | Manu | Placeholder |
-| `/subscriptions/:id` | Subscription Details | Manu | Placeholder |
-| `/subscriptions/:id/edit` | Edit Subscription | Manu | Placeholder |
-| `/renewals` | Upcoming Renewals | Sonam Tobgay | Placeholder |
-| `/settings` | Settings | Sonam Tobgay | Placeholder |
+| Route | Page | Owner |
+|---|---|---|
+| `/` | Dashboard | Muhammad Abdullah |
+| `/analytics` | Spending Analytics | Muhammad Abdullah |
+| `*` | Not Found | Muhammad Abdullah |
+| `/subscriptions` | My Subscriptions | Manu |
+| `/subscriptions/new` | Add Subscription | Manu |
+| `/subscriptions/:id` | Subscription Details | Manu |
+| `/subscriptions/:id/edit` | Edit Subscription | Manu |
+| `/renewals` | Upcoming Renewals | Sonam Tobgay |
+| `/settings` | Settings | Sonam Tobgay |
+
+All routes are implemented.
 
 ---
 
@@ -153,167 +130,62 @@ npm run format
 ```
 subtrack/
 ├── public/
-│   ├── data/
-│   │   └── subscriptions.json     # 15 illustrative seed records
+│   ├── data/subscriptions.json   # 15 illustrative seed records
 │   └── favicon.svg
 ├── src/
 │   ├── components/
-│   │   ├── ui/                    # Shared UI primitives
-│   │   ├── layout/                # AppLayout, Sidebar, MobileNavigation
-│   │   └── feedback/              # LoadingState, ErrorState, EmptyState, Toast
-│   ├── context/
-│   │   ├── SubscriptionContext.jsx
-│   │   ├── subscriptionReducer.js
-│   │   └── PreferencesContext.jsx
+│   │   ├── ui/                   # shared UI primitives
+│   │   ├── layout/               # AppLayout, Sidebar, MobileNavigation
+│   │   └── feedback/             # loading, error, empty, toast states
+│   ├── context/                  # Subscription and Preferences contexts
 │   ├── features/
-│   │   ├── dashboard/             # Dashboard feature components
-│   │   └── analytics/             # Analytics feature components
-│   ├── hooks/                     # Custom hooks (available for team use)
-│   ├── pages/                     # Route-level page components
-│   ├── services/
-│   │   ├── subscriptionService.js # Async seed data loading
-│   │   └── storageService.js      # LocalStorage read/write
-│   ├── utils/
-│   │   ├── currency.js
-│   │   ├── dates.js
-│   │   └── subscriptionCalculations.js
-│   ├── constants/
-│   │   └── subscription.js        # Categories, frequencies, statuses, storage keys
-│   ├── styles/
-│   │   ├── tokens.css             # Design tokens (all CSS variables)
-│   │   ├── reset.css
-│   │   └── global.css
-│   ├── tests/                     # All test files
-│   ├── App.jsx                    # Route definitions
-│   └── main.jsx                   # Entry point
-├── docs/                          # Architecture and integration docs
-├── screenshots/
-│   └── muhammad/
-├── .gitignore
-├── .prettierrc
-├── eslint.config.js
-├── package.json
-├── package-lock.json
-├── vite.config.js
+│   │   ├── dashboard/           # dashboard charts and previews
+│   │   ├── analytics/            # analytics charts and tables
+│   │   ├── subscriptions/        # form, validation, filters
+│   │   ├── renewals/             # renewals styles
+│   │   └── settings/             # settings styles
+│   ├── pages/                    # route-level page components
+│   ├── services/                 # seed data loading, LocalStorage service
+│   ├── utils/                    # currency, dates, calculations, renewals, export
+│   ├── constants/                # categories, frequencies, statuses, storage keys
+│   ├── styles/                   # tokens, reset, global styles
+│   ├── tests/                    # automated tests
+│   ├── App.jsx                   # route definitions
+│   └── main.jsx                  # entry point
+├── vercel.json                   # SPA routing configuration for deployment
+├── package.json / package-lock.json
+├── vite.config.js / eslint.config.js / .prettierrc
 └── index.html
 ```
 
 ---
 
-## Shared state overview
+## Data loading and persistence
 
-```js
-const {
-  subscriptions,       // Array — all subscription records
-  loading,             // boolean — initial load in progress
-  error,               // string | null — load failure message
-  addSubscription,     // (data) => void
-  updateSubscription,  // (id, changes) => void
-  deleteSubscription,  // (id) => void
-  setSubscriptionStatus, // (id, status) => void
-  resetSubscriptions,  // () => Promise<void>
-  retryLoad,           // () => void
-} = useSubscriptions()
-```
+1. On first load the app checks LocalStorage (`subtrack.subscriptions.v1`).
+2. If nothing is stored, it fetches `/data/subscriptions.json`, converts relative renewal offsets into calendar dates, and saves the result.
+3. Subsequent visits restore from LocalStorage, so stored renewal dates persist across refreshes.
+4. Preferences persist under `subtrack.preferences.v1`. Corrupted stored JSON is discarded gracefully rather than crashing the app.
 
-```js
-const {
-  preferences,         // { currency, defaultSort, reminderWindowDays }
-  updatePreferences,   // (partial) => void
-  resetPreferences,    // () => void
-} = usePreferences()
-```
-
-See `docs/Integration_Guide.md` for the full API with examples.
+All amounts are stored and displayed in AUD. Monthly and annual figures are labelled as estimates. The application is frontend-only — no backend, authentication or payment processing.
 
 ---
 
-## Data loading
+## Testing
 
-1. On first load, checks LocalStorage for `subtrack.subscriptions.v1`.
-2. If absent, fetches `/data/subscriptions.json` via the Fetch API.
-3. Seed records use `renewalOffsetDays` to generate calendar-relative `nextRenewalDate` values.
-4. Normalised records are stored in LocalStorage and in React state.
-5. Subsequent loads restore from LocalStorage — seed dates do not change on refresh.
-
----
-
-## Persistence
-
-- Subscriptions: `subtrack.subscriptions.v1`
-- Preferences: `subtrack.preferences.v1`
-- Corrupted or missing values are handled gracefully — the app falls back to in-memory state with a warning.
-- Intentionally empty arrays (`[]`) are distinguished from missing data (`null`).
-
----
-
-## Design principles
-
-- Neutral grayscale palette with restrained amber/ochre accent (`#946a24`)
-- System sans-serif font stack — no external font dependencies
-- Consistent 4/8/12/16/20/24/32/40px spacing scale
-- 6–10px border radii on interactive elements
-- Accessible colour contrast (WCAG 2.2 AA target)
-- No gradients, glassmorphism, decorative blobs or oversized headings
-- Charts use charcoal, grey, and ochre only
-
----
-
-## Accessibility considerations
-
-- Skip-to-content link on every page
-- Semantic HTML landmarks (`<main>`, `<nav>`, `<aside>`, `<header>`)
-- Correct heading hierarchy (h1 → h2 → h3)
-- All icon-only buttons have `aria-label`
-- Form controls use associated `<label>` elements
-- Error messages associated via `aria-describedby`
-- Visible focus indicators (2px ochre outline)
-- Charts have `aria-hidden="true"` with textual `sr-only` summaries
-- Mobile navigation traps focus and responds to Escape key
-- Reduced-motion support via `prefers-reduced-motion`
-
----
-
-## Known limitations
-
-- All amounts are stored and displayed in AUD. No real currency conversion is implemented.
-- Monthly and annual figures are estimates — clearly labelled as such.
-- The application is frontend-only. No backend, authentication or real payment data.
-- Recharts produces a large bundle chunk. Dynamic imports can be introduced if bundle size becomes a concern.
-- React Router v6 future-flag warnings appear in test output — these are advisory, not errors.
-- Screenshots require a running browser session — pending capture.
-
----
-
-## Instructions for Manu (Subscription Management)
-
-1. Run `npm install && npm run dev` to start the application.
-2. Read `docs/Integration_Guide.md` before implementing.
-3. Replace placeholder files in `src/pages/` for your routes: `SubscriptionsPage.jsx`, `AddSubscriptionPage.jsx`, `EditSubscriptionPage.jsx`, `SubscriptionDetailsPage.jsx`.
-4. Use `useSubscriptions()` from `src/context/SubscriptionContext.jsx` for all data operations.
-5. Use shared components from `src/components/ui/` for forms and buttons.
-6. Follow the design token system in `src/styles/tokens.css`.
-7. Add your tests in `src/tests/`.
-
-## Instructions for Sonam Tobgay (Renewals, Settings & Deployment)
-
-1. Replace placeholder files: `RenewalsPage.jsx` and `SettingsPage.jsx`.
-2. Use `upcomingRenewals()` from `src/utils/subscriptionCalculations.js` for the renewals list.
-3. Use `updateSubscription(id, { nextRenewalDate })` to implement mark-as-renewed (advance the date yourself using the billing frequency — the state infrastructure accepts any valid date string).
-4. Use `usePreferences()` from `src/context/PreferencesContext.jsx` for settings controls.
-5. Use `resetSubscriptions()` for the data reset button.
-6. Configure `vite.config.js` for your deployment target.
-7. See `docs/Integration_Guide.md` for the full API.
+The test suite covers recurring-cost calculations, date handling, seed data loading, LocalStorage behaviour, shared state operations, renewal date advancement, form validation, and page-level interactions for the subscriptions, renewals and settings pages. Run `npm run test` for a single-pass run.
 
 ---
 
 ## Repository
 
-- GitHub URL: Pending publication
-- Public deployment URL: Pending deployment (Sonam Tobgay)
+- GitHub URL: pending publication
+- Public deployment URL: pending deployment
+
+Deployment is prepared for Vercel: `npm run build` produces the `dist/` output and `vercel.json` rewrites all non-asset paths to `index.html` so client-side routes survive direct URL access and refreshes.
 
 ---
 
 ## AI assistance
 
-This project was developed with AI assistance (Kiro). See `docs/AI_Assistance_Log.md` for details. All code has been reviewed and must be understood by the contributing student before submission.
+This project was developed with AI assistance (Kiro) under each member's direction and review. All code has been reviewed by the contributing students and must be understood before submission.
