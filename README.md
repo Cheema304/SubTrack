@@ -179,13 +179,10 @@ The test suite covers recurring-cost calculations, date handling, seed data load
 
 ## Repository
 
-- GitHub URL: [pending publication](https://github.com/Cheema304/SubTrack/tree/master)
+- GitHub URL: (https://github.com/Cheema304/SubTrack/tree/master)
 - Public deployment URL: pending deployment
 
 Deployment is prepared for Vercel: `npm run build` produces the `dist/` output and `vercel.json` rewrites all non-asset paths to `index.html` so client-side routes survive direct URL access and refreshes.
 
 ---
 
-## AI assistance
-
-This project was developed with AI assistance (Kiro) under each member's direction and review. All code has been reviewed by the contributing students and must be understood before submission.
