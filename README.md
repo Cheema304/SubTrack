@@ -180,9 +180,7 @@ The test suite covers recurring-cost calculations, date handling, seed data load
 ## Repository
 
 - GitHub URL: (https://github.com/Cheema304/SubTrack/tree/master)
-- Public deployment URL: pending deployment
-
-Deployment is prepared for Vercel: `npm run build` produces the `dist/` output and `vercel.json` rewrites all non-asset paths to `index.html` so client-side routes survive direct URL access and refreshes.
+- Public deployment URL: https://subtrack-beta-ecru.vercel.app/
 
 ---
 
